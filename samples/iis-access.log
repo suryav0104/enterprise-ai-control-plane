@@ -1,0 +1,30 @@
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Date: 2026-04-10 14:00:00
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) sc-status sc-substatus sc-win32-status time-taken
+2026-04-10 14:00:01 10.0.1.5 GET /api/payment - 443 - 10.0.0.12 Mozilla/5.0 200 0 0 142
+2026-04-10 14:00:03 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.14 Mozilla/5.0 200 0 0 873
+2026-04-10 14:00:07 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.22 Mozilla/5.0 200 0 0 1204
+2026-04-10 14:00:11 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 200 0 0 5
+2026-04-10 14:00:15 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.18 Mozilla/5.0 200 0 0 958
+2026-04-10 14:00:22 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.31 Mozilla/5.0 500 0 0 5021
+2026-04-10 14:00:23 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.44 Mozilla/5.0 500 0 0 5019
+2026-04-10 14:00:24 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.55 Mozilla/5.0 500 0 0 5034
+2026-04-10 14:00:25 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:00:26 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.62 Mozilla/5.0 503 0 0 5012
+2026-04-10 14:00:27 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.71 Mozilla/5.0 503 0 0 5008
+2026-04-10 14:00:28 10.0.1.5 GET /api/payment - 443 - 10.0.0.12 Mozilla/5.0 503 0 0 5003
+2026-04-10 14:00:29 10.0.1.5 POST /api/payment/refund - 443 - 10.0.0.19 Mozilla/5.0 503 0 0 5011
+2026-04-10 14:00:30 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:01:00 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.33 Mozilla/5.0 503 0 0 5009
+2026-04-10 14:01:30 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.47 Mozilla/5.0 503 0 0 5007
+2026-04-10 14:02:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:05:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:10:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:15:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:20:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 503 0 0 5001
+2026-04-10 14:25:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 200 0 0 8
+2026-04-10 14:25:05 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.88 Mozilla/5.0 200 0 0 634
+2026-04-10 14:25:12 10.0.1.5 POST /api/payment/charge - 443 - 10.0.0.91 Mozilla/5.0 200 0 0 712
+2026-04-10 14:25:20 10.0.1.5 GET /api/payment - 443 - 10.0.0.12 Mozilla/5.0 200 0 0 138
+2026-04-10 14:30:00 10.0.1.5 GET /api/health - 443 - 10.0.0.1 HealthChecker/1.0 200 0 0 6

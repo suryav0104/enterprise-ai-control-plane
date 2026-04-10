@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime output (tracked via output/runs/.gitkeep; actual run dirs are ignored)
+output/runs/RCA-*/
+
+# OS
+.DS_Store

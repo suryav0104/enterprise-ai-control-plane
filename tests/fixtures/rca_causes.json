@@ -1,0 +1,39 @@
+{
+  "incident_id": "RCA-20260409-001",
+  "root_causes": [
+    {
+      "rank": 1,
+      "cause": "payment-service v2.3.1 introduced aggressive parallel request processing that exhausted the fixed-size HikariCP connection pool (10 connections), which was never resized to match the new concurrency level",
+      "confidence": 0.93,
+      "evidence": [
+        "Resource exhaustion pattern (confidence 0.95): pool size 10 vs 47 pending requests",
+        "Deployment regression pattern (confidence 0.90): 4-minute correlation between deploy and errors",
+        "Engineering team confirmed the pool was not resized as part of the v2.3.1 change"
+      ],
+      "causal_chain": [
+        "payment-service v2.3.1 deployed at 14:28 UTC with aggressive parallel request processing enabled",
+        "Parallel workers each acquired a DB connection simultaneously, exhausting the pool",
+        "47 requests queued waiting for a free connection — HikariCP pool size: 10",
+        "Queued requests timed out and returned HTTP 503 to callers",
+        "All EU checkout flows failed for approximately 3 minutes"
+      ],
+      "blast_radius": "All EU customers unable to complete checkout. payment-service entirely degraded from 14:32 to at least 14:35 UTC (monitoring alert threshold)."
+    }
+  ],
+  "contributing_factors": [
+    "No DB connection pool resizing was included in the v2.3.1 deployment change set",
+    "Monitoring alert fired 3 minutes after incident start, delaying engineer response",
+    "No load testing was performed for the new parallel processing behavior prior to production deployment"
+  ],
+  "excluded_hypotheses": [
+    {
+      "hypothesis": "Network partition between payment-service and database",
+      "reason_excluded": "The HikariCP log shows the pool was exhausted — requests never reached the network layer. A network partition would produce connection errors, not pool exhaustion."
+    },
+    {
+      "hypothesis": "Database server overload or failure",
+      "reason_excluded": "Requests were queued at the connection pool level and never sent to the database. No database-side errors were mentioned in the incident report."
+    }
+  ],
+  "confidence_summary": "High confidence — two independent failure patterns (resource exhaustion and deployment regression) converge on the same root cause, supported by precise timeline correlation and explicit engineering confirmation"
+}

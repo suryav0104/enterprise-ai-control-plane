@@ -1,0 +1,56 @@
+Apr 09 14:00:01 db-primary-01 postgres[4521]: [INFO] connection received: host=10.0.2.10 port=54312 user=payment_svc database=payments ssl=on
+Apr 09 14:00:03 db-primary-01 postgres[4522]: [INFO] connection received: host=10.0.2.10 port=54313 user=payment_svc database=payments ssl=on
+Apr 09 14:00:05 db-primary-01 postgres[4521]: [INFO] connection authorized: user=payment_svc database=payments application_name=HikariPool-payments-db
+Apr 09 14:00:05 db-primary-01 postgres[4522]: [INFO] connection authorized: user=payment_svc database=payments application_name=HikariPool-payments-db
+Apr 09 14:00:15 db-primary-01 postgres[4500]: [INFO] checkpoint starting: time
+Apr 09 14:05:00 db-primary-01 postgres[4500]: [INFO] active_connections=2 max_connections=200 connection_utilization=1%
+Apr 09 14:07:33 db-primary-01 postgres[4521]: [INFO] duration: 8.231 ms statement: UPDATE payments SET status='COMPLETED', updated_at=NOW() WHERE order_id='ORD-98245'
+Apr 09 14:10:00 db-primary-01 postgres[4500]: [INFO] active_connections=3 max_connections=200 connection_utilization=2%
+Apr 09 14:12:41 db-primary-01 postgres[4523]: [WARN] duration: 1987.441 ms statement: SELECT * FROM payment_audit WHERE customer_id=$1 AND created_at > $2 — slow query threshold exceeded
+Apr 09 14:15:00 db-primary-01 postgres[4500]: [INFO] active_connections=2 max_connections=200 connection_utilization=1%
+Apr 09 14:17:19 db-primary-01 postgres[4521]: [INFO] duration: 6.118 ms statement: INSERT INTO payments (order_id, amount, currency, status) VALUES ('ORD-98301', 44.99, 'EUR', 'PROCESSING')
+Apr 09 14:20:00 db-primary-01 postgres[4500]: [INFO] active_connections=4 max_connections=200 connection_utilization=2%
+Apr 09 14:22:55 db-primary-01 postgres[4522]: [INFO] duration: 7.334 ms statement: UPDATE payments SET status='COMPLETED' WHERE order_id='ORD-98334'
+Apr 09 14:25:00 db-primary-01 postgres[4500]: [INFO] active_connections=2 max_connections=200 connection_utilization=1%
+Apr 09 14:26:44 db-primary-01 postgres[4521]: [INFO] duration: 5.889 ms statement: INSERT INTO payments (order_id, amount, currency, status) VALUES ('ORD-98367', 92.50, 'EUR', 'PROCESSING')
+Apr 09 14:27:31 db-primary-01 postgres[4522]: [INFO] duration: 6.441 ms statement: UPDATE payments SET status='COMPLETED' WHERE order_id='ORD-98388'
+Apr 09 14:27:58 db-primary-01 postgres[4521]: [INFO] connection terminated: user=payment_svc database=payments — client disconnect
+Apr 09 14:27:58 db-primary-01 postgres[4522]: [INFO] connection terminated: user=payment_svc database=payments — client disconnect
+Apr 09 14:28:05 db-primary-01 postgres[4531]: [INFO] connection received: host=10.0.2.10 port=54401 user=payment_svc database=payments ssl=on application_name=HikariPool-payments-db-v2.3.1
+Apr 09 14:28:06 db-primary-01 postgres[4532]: [INFO] connection received: host=10.0.2.10 port=54402 user=payment_svc database=payments ssl=on application_name=HikariPool-payments-db-v2.3.1
+Apr 09 14:28:07 db-primary-01 postgres[4533]: [INFO] connection received: host=10.0.2.10 port=54403 user=payment_svc database=payments ssl=on
+Apr 09 14:28:07 db-primary-01 postgres[4534]: [INFO] connection received: host=10.0.2.10 port=54404 user=payment_svc database=payments ssl=on
+Apr 09 14:28:07 db-primary-01 postgres[4535]: [INFO] connection received: host=10.0.2.10 port=54405 user=payment_svc database=payments ssl=on
+Apr 09 14:28:07 db-primary-01 postgres[4500]: [INFO] active_connections=10 max_connections=200 connection_utilization=5%
+Apr 09 14:29:30 db-primary-01 postgres[4500]: [INFO] active_connections=10 max_connections=200 connection_utilization=5%
+Apr 09 14:29:31 db-primary-01 postgres[4531]: [WARN] duration: 3441.221 ms statement: BEGIN — transaction wait time exceeds threshold
+Apr 09 14:29:45 db-primary-01 postgres[4532]: [WARN] duration: 4112.887 ms statement: INSERT INTO payments — high contention on payments table
+Apr 09 14:30:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 connection_utilization=5% — all client pool connections in use
+Apr 09 14:30:11 db-primary-01 postgres[4533]: [WARN] duration: 5678.334 ms statement: UPDATE payments SET status='PROCESSING' WHERE order_id=$1 — lock wait
+Apr 09 14:30:30 db-primary-01 postgres[4534]: [WARN] lock acquired after 6221ms: relation=payments — high lock contention detected
+Apr 09 14:30:45 db-primary-01 postgres[4531]: [WARN] duration: 7891.112 ms statement: BEGIN — transaction wait time critical
+Apr 09 14:31:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — connection pool on client side appears saturated (no new connections arriving despite backlog)
+Apr 09 14:31:12 db-primary-01 postgres[4532]: [WARN] duration: 9334.667 ms statement: SELECT FOR UPDATE payments WHERE order_id=$1 — extended lock wait
+Apr 09 14:31:30 db-primary-01 postgres[4533]: [WARN] idle_in_transaction detected: pid=4534 duration=12s — possible connection leak
+Apr 09 14:32:00 db-primary-01 postgres[4500]: [ERROR] connection pool starvation detected: client_ip=10.0.2.10 attempting connections but pool exhausted on client side
+Apr 09 14:32:01 db-primary-01 postgres[4531]: [WARN] duration: 18992.334 ms statement: commit — extremely long transaction
+Apr 09 14:32:15 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — no new connections from payment_svc since 14:32:00 (pool exhausted on client)
+Apr 09 14:32:30 db-primary-01 postgres[4534]: [WARN] idle_in_transaction detected: pid=4534 duration=60s — connection leak confirmed
+Apr 09 14:33:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 60s
+Apr 09 14:33:31 db-primary-01 postgres[4533]: [WARN] idle_in_transaction detected: pid=4533 duration=90s
+Apr 09 14:34:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 120s
+Apr 09 14:35:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 180s
+Apr 09 14:36:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 240s
+Apr 09 14:37:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 300s
+Apr 09 14:38:00 db-primary-01 postgres[4500]: [WARN] active_connections=10 max_connections=200 — payment_svc connection count static for 360s
+Apr 09 14:39:01 db-primary-01 postgres[4541]: [INFO] connection received: host=10.0.2.10 port=54501 user=payment_svc database=payments ssl=on — pool expansion in progress
+Apr 09 14:39:01 db-primary-01 postgres[4542]: [INFO] connection received: host=10.0.2.10 port=54502 user=payment_svc database=payments ssl=on
+Apr 09 14:39:02 db-primary-01 postgres[4543]: [INFO] connection received: host=10.0.2.10 port=54503 user=payment_svc database=payments ssl=on
+Apr 09 14:39:02 db-primary-01 postgres[4544]: [INFO] connection received: host=10.0.2.10 port=54504 user=payment_svc database=payments ssl=on
+Apr 09 14:39:03 db-primary-01 postgres[4545]: [INFO] connection received: host=10.0.2.10 port=54505 user=payment_svc database=payments ssl=on
+Apr 09 14:39:15 db-primary-01 postgres[4500]: [INFO] active_connections=40 max_connections=200 connection_utilization=20% — payment_svc pool expansion confirmed
+Apr 09 14:39:30 db-primary-01 postgres[4500]: [INFO] active_connections=48 max_connections=200 connection_utilization=24%
+Apr 09 14:39:45 db-primary-01 postgres[4500]: [INFO] active_connections=50 max_connections=200 connection_utilization=25% — new pool size stable
+Apr 09 14:40:00 db-primary-01 postgres[4531]: [INFO] duration: 5.112 ms statement: INSERT INTO payments (order_id, amount, currency, status) VALUES ('ORD-98578', 73.00, 'EUR', 'PROCESSING') — normal latency resumed
+Apr 09 14:41:00 db-primary-01 postgres[4500]: [INFO] active_connections=28 max_connections=200 connection_utilization=14%
+Apr 09 14:45:00 db-primary-01 postgres[4500]: [INFO] active_connections=12 max_connections=200 connection_utilization=6% — load normalised

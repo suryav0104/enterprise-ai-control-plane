@@ -1,0 +1,6 @@
+{
+  "name": "enterprise-ai-control-plane",
+  "display_name": "Enterprise AI Control Plane",
+  "version": "0.1.0",
+  "description": "Enterprise AI governance platform — agent orchestration, guardrails, evaluation, and observability as a Claude Code plugin"
+}

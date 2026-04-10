@@ -1,0 +1,76 @@
+{
+  "incident_id": "RCA-20260409-001",
+  "anomalies": [
+    {
+      "description": "Connection pool exhausted with 47 pending requests against a configured pool size of 10",
+      "severity": "high",
+      "affected_systems": ["HikariCP connection pool", "payment-service"]
+    },
+    {
+      "description": "HTTP 503 errors from payment-service began exactly 4 minutes after deployment of v2.3.1",
+      "severity": "high",
+      "affected_systems": ["payment-service", "nginx"]
+    },
+    {
+      "description": "idle_in_transaction connections held open on postgres for 12–90 seconds, holding locks",
+      "severity": "medium",
+      "affected_systems": ["postgres"]
+    }
+  ],
+  "failure_patterns": [
+    {
+      "pattern_name": "Resource exhaustion",
+      "description": "Connection pool limit of 10 was overwhelmed by 47 pending requests — the pool size was not scaled to match the new parallel processing concurrency introduced in v2.3.1 (parallel_workers=8)",
+      "confidence": 0.95,
+      "supporting_symptoms": [
+        "HikariCP connection pool exhausted (active=10, idle=0, waiting=47, total=10)",
+        "Unable to acquire JDBC Connection after 30000ms",
+        "HTTP 503 errors from payment-service starting at 14:32 UTC"
+      ],
+      "supporting_log_entries": [
+        {
+          "source_file": "payment-service.log",
+          "line_number": 33,
+          "content": "HikariCP pool exhausted active=10 idle=0 waiting=47 total=10"
+        },
+        {
+          "source_file": "payment-service.log",
+          "line_number": 34,
+          "content": "Unable to acquire JDBC Connection after 30000ms for order_id=ORD-98521"
+        },
+        {
+          "source_file": "db-audit.log",
+          "line_number": 35,
+          "content": "connection pool starvation detected: client_ip=10.0.2.10 attempting connections but pool exhausted on client side"
+        }
+      ]
+    },
+    {
+      "pattern_name": "Deployment regression",
+      "description": "Incident began 4 minutes after deployment of v2.3.1 which introduced aggressive parallel processing (parallel_workers=8) without corresponding infrastructure scaling (pool_size remained at 10)",
+      "confidence": 0.9,
+      "supporting_symptoms": [
+        "payment-service v2.3.1 deployed at 14:28 UTC with parallel_workers=8 against pool_size=10",
+        "HTTP 503 errors from payment-service starting at 14:32 UTC"
+      ],
+      "supporting_log_entries": [
+        {
+          "source_file": "payment-service.log",
+          "line_number": 19,
+          "content": "Starting payment-service version=2.3.1 pool_size=10 parallel_workers=8"
+        },
+        {
+          "source_file": "nginx-access.log",
+          "line_number": 41,
+          "content": "POST /api/v1/payments HTTP/1.1 503 1234 — upstream payment-service unavailable"
+        }
+      ]
+    }
+  ],
+  "correlations": [
+    "The 4-minute delay between deploy (14:28) and errors (14:32) is consistent with a warm-up period before parallel workers fully saturated the connection pool",
+    "The ratio of pending requests (47) to pool size (10) indicates load increased approximately 5x, consistent with 8 parallel workers each holding connections",
+    "idle_in_transaction detections on postgres align with the period when client-side pool was saturated, suggesting workers held connections open while waiting for others to complete"
+  ],
+  "timeline_reconstructed": "14:28 UTC — payment-service v2.3.1 deployed with parallel_workers=8 and unchanged pool_size=10 → 14:29 UTC — pool pressure begins (BEGIN transactions taking 3441ms) → 14:32 UTC — pool fully exhausted, HTTP 503 errors begin (waiting=47) → 14:32–14:38 UTC — sustained 503 errors, circuit breaker opens → 14:39 UTC — pool expanded to 50, recovery begins → 14:39 UTC — HTTP 200 responses resume"
+}

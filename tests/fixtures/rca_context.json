@@ -1,0 +1,81 @@
+{
+  "incident_id": "RCA-20260409-001",
+  "summary": "payment-service returned HTTP 503 errors for EU customers after deployment of v2.3.1 saturated the database connection pool",
+  "timestamp": "2026-04-09T14:32:01Z",
+  "affected_systems": ["payment-service", "HikariCP connection pool", "nginx", "postgres"],
+  "symptoms": [
+    "HTTP 503 errors from payment-service starting at 14:32 UTC",
+    "HikariCP connection pool exhausted (active=10, idle=0, waiting=47, total=10)",
+    "Unable to acquire JDBC Connection after 30000ms",
+    "Circuit breaker OPEN for payments-db after 47 consecutive failures",
+    "Database transaction wait times elevated: BEGIN taking 3441ms at 14:29",
+    "idle_in_transaction connections detected on postgres (possible connection leak)",
+    "payment-service v2.3.1 deployed at 14:28 UTC with parallel_workers=8 against pool_size=10"
+  ],
+  "environment": "production",
+  "severity": "critical",
+  "reporter": "unknown",
+  "time_range": {
+    "start": "2026-04-09T14:28:01Z",
+    "end": "2026-04-09T14:39:22Z"
+  },
+  "key_evidence": [
+    {
+      "symptom": "HikariCP connection pool exhausted (active=10, idle=0, waiting=47, total=10)",
+      "log_entry": {
+        "source_file": "payment-service.log",
+        "line_number": 33,
+        "content": "HikariCP pool exhausted active=10 idle=0 waiting=47 total=10"
+      }
+    },
+    {
+      "symptom": "Unable to acquire JDBC Connection after 30000ms",
+      "log_entry": {
+        "source_file": "payment-service.log",
+        "line_number": 34,
+        "content": "Unable to acquire JDBC Connection after 30000ms for order_id=ORD-98521"
+      }
+    },
+    {
+      "symptom": "HTTP 503 errors from payment-service starting at 14:32 UTC",
+      "log_entry": {
+        "source_file": "nginx-access.log",
+        "line_number": 41,
+        "content": "POST /api/v1/payments HTTP/1.1 503 1234 — upstream payment-service unavailable"
+      }
+    },
+    {
+      "symptom": "Database transaction wait times elevated: BEGIN taking 3441ms at 14:29",
+      "log_entry": {
+        "source_file": "db-audit.log",
+        "line_number": 26,
+        "content": "duration: 3441.221ms statement: BEGIN — transaction wait time exceeds threshold"
+      }
+    },
+    {
+      "symptom": "idle_in_transaction connections detected on postgres (possible connection leak)",
+      "log_entry": {
+        "source_file": "db-audit.log",
+        "line_number": 34,
+        "content": "idle_in_transaction detected: pid=4534 duration=12s — possible connection leak"
+      }
+    },
+    {
+      "symptom": "Database-side pool starvation confirmed at 14:32 UTC",
+      "log_entry": {
+        "source_file": "db-audit.log",
+        "line_number": 35,
+        "content": "connection pool starvation detected: client_ip=10.0.2.10 attempting connections but pool exhausted on client side"
+      }
+    },
+    {
+      "symptom": "payment-service v2.3.1 deployed at 14:28 UTC with parallel_workers=8 against pool_size=10",
+      "log_entry": {
+        "source_file": "payment-service.log",
+        "line_number": 19,
+        "content": "Starting payment-service version=2.3.1 pool_size=10 parallel_workers=8"
+      }
+    }
+  ],
+  "raw_input": "samples/payment-service.log, samples/nginx-access.log, samples/db-audit.log"
+}

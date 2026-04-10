@@ -1,0 +1,166 @@
+{
+  "incident_id": "RCA-20260409-001",
+  "ingestion_timestamp": "2026-04-09T15:00:00Z",
+  "optional_note": null,
+  "source_files": [
+    {
+      "path": "samples/payment-service.log",
+      "format": "json-structured",
+      "total_lines": 75,
+      "lines_ingested": 42,
+      "time_range": {
+        "start": "2026-04-09T14:00:01Z",
+        "end": "2026-04-09T14:45:00Z"
+      }
+    },
+    {
+      "path": "samples/nginx-access.log",
+      "format": "nginx",
+      "total_lines": 70,
+      "lines_ingested": 35,
+      "time_range": {
+        "start": "2026-04-09T14:00:05Z",
+        "end": "2026-04-09T14:45:00Z"
+      }
+    },
+    {
+      "path": "samples/db-audit.log",
+      "format": "syslog",
+      "total_lines": 57,
+      "lines_ingested": 28,
+      "time_range": {
+        "start": "2026-04-09T14:00:01Z",
+        "end": "2026-04-09T14:45:00Z"
+      }
+    }
+  ],
+  "detected_time_range": {
+    "start": "2026-04-09T14:00:01Z",
+    "end": "2026-04-09T14:45:00Z"
+  },
+  "log_entries": [
+    {
+      "source_file": "payment-service.log",
+      "line_number": 19,
+      "timestamp": "2026-04-09T14:28:01Z",
+      "level": "INFO",
+      "service": "payment-service",
+      "content": "Starting payment-service version=2.3.1 pool_size=10 parallel_workers=8",
+      "raw": "{\"ts\":\"2026-04-09T14:28:01Z\",\"level\":\"INFO\",\"service\":\"payment-service\",\"msg\":\"Starting payment-service\",\"version\":\"2.3.1\",\"pool_size\":10,\"parallel_workers\":8}"
+    },
+    {
+      "source_file": "payment-service.log",
+      "line_number": 24,
+      "timestamp": "2026-04-09T14:29:30Z",
+      "level": "WARN",
+      "service": "payment-service",
+      "content": "HikariCP pool pressure detected active=10 idle=0 waiting=3 total=10",
+      "raw": "{\"ts\":\"2026-04-09T14:29:30Z\",\"level\":\"WARN\",\"service\":\"payment-service\",\"msg\":\"HikariCP pool pressure detected\",\"active\":10,\"idle\":0,\"waiting\":3,\"total\":10}"
+    },
+    {
+      "source_file": "payment-service.log",
+      "line_number": 33,
+      "timestamp": "2026-04-09T14:32:01Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "content": "HikariCP pool exhausted active=10 idle=0 waiting=47 total=10",
+      "raw": "{\"ts\":\"2026-04-09T14:32:01Z\",\"level\":\"ERROR\",\"service\":\"payment-service\",\"msg\":\"HikariCP pool exhausted\",\"active\":10,\"idle\":0,\"waiting\":47,\"total\":10}"
+    },
+    {
+      "source_file": "payment-service.log",
+      "line_number": 34,
+      "timestamp": "2026-04-09T14:32:02Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "content": "Unable to acquire JDBC Connection after 30000ms for order_id=ORD-98521",
+      "raw": "{\"ts\":\"2026-04-09T14:32:02Z\",\"level\":\"ERROR\",\"service\":\"payment-service\",\"msg\":\"Unable to acquire JDBC Connection\",\"wait_ms\":30000,\"order_id\":\"ORD-98521\"}"
+    },
+    {
+      "source_file": "payment-service.log",
+      "line_number": 47,
+      "timestamp": "2026-04-09T14:38:55Z",
+      "level": "WARN",
+      "service": "payment-service",
+      "content": "Circuit breaker OPEN for payments-db after 47 consecutive failures",
+      "raw": "{\"ts\":\"2026-04-09T14:38:55Z\",\"level\":\"WARN\",\"service\":\"payment-service\",\"msg\":\"Circuit breaker OPEN\",\"target\":\"payments-db\",\"consecutive_failures\":47}"
+    },
+    {
+      "source_file": "payment-service.log",
+      "line_number": 52,
+      "timestamp": "2026-04-09T14:39:15Z",
+      "level": "INFO",
+      "service": "payment-service",
+      "content": "HikariCP pool expanded new_size=50 active=12 idle=38",
+      "raw": "{\"ts\":\"2026-04-09T14:39:15Z\",\"level\":\"INFO\",\"service\":\"payment-service\",\"msg\":\"HikariCP pool expanded\",\"new_size\":50,\"active\":12,\"idle\":38}"
+    },
+    {
+      "source_file": "nginx-access.log",
+      "line_number": 41,
+      "timestamp": "2026-04-09T14:32:05Z",
+      "level": "ERROR",
+      "service": "nginx",
+      "content": "POST /api/v1/payments HTTP/1.1 503 1234 — upstream payment-service unavailable",
+      "raw": "10.0.1.55 - - [09/Apr/2026:14:32:05 +0000] \"POST /api/v1/payments HTTP/1.1\" 503 1234 \"-\" \"PaymentClient/2.1\""
+    },
+    {
+      "source_file": "nginx-access.log",
+      "line_number": 55,
+      "timestamp": "2026-04-09T14:38:47Z",
+      "level": "ERROR",
+      "service": "nginx",
+      "content": "POST /api/v1/payments HTTP/1.1 503 1234",
+      "raw": "10.0.1.61 - - [09/Apr/2026:14:38:47 +0000] \"POST /api/v1/payments HTTP/1.1\" 503 1234 \"-\" \"PaymentClient/2.1\""
+    },
+    {
+      "source_file": "nginx-access.log",
+      "line_number": 58,
+      "timestamp": "2026-04-09T14:39:22Z",
+      "level": "INFO",
+      "service": "nginx",
+      "content": "POST /api/v1/payments HTTP/1.1 200 892 — service recovered",
+      "raw": "10.0.1.62 - - [09/Apr/2026:14:39:22 +0000] \"POST /api/v1/payments HTTP/1.1\" 200 892 \"-\" \"PaymentClient/2.1\""
+    },
+    {
+      "source_file": "db-audit.log",
+      "line_number": 26,
+      "timestamp": "2026-04-09T14:29:31Z",
+      "level": "WARN",
+      "service": "postgres",
+      "content": "duration: 3441.221ms statement: BEGIN — transaction wait time exceeds threshold",
+      "raw": "Apr 09 14:29:31 db-primary-01 postgres[4531]: [WARN] duration: 3441.221 ms statement: BEGIN — transaction wait time exceeds threshold"
+    },
+    {
+      "source_file": "db-audit.log",
+      "line_number": 35,
+      "timestamp": "2026-04-09T14:32:00Z",
+      "level": "ERROR",
+      "service": "postgres",
+      "content": "connection pool starvation detected: client_ip=10.0.2.10 attempting connections but pool exhausted on client side",
+      "raw": "Apr 09 14:32:00 db-primary-01 postgres[4500]: [ERROR] connection pool starvation detected: client_ip=10.0.2.10 attempting connections but pool exhausted on client side"
+    },
+    {
+      "source_file": "db-audit.log",
+      "line_number": 34,
+      "timestamp": "2026-04-09T14:31:30Z",
+      "level": "WARN",
+      "service": "postgres",
+      "content": "idle_in_transaction detected: pid=4534 duration=12s — possible connection leak",
+      "raw": "Apr 09 14:31:30 db-primary-01 postgres[4533]: [WARN] idle_in_transaction detected: pid=4534 duration=12s — possible connection leak"
+    },
+    {
+      "source_file": "db-audit.log",
+      "line_number": 51,
+      "timestamp": "2026-04-09T14:39:15Z",
+      "level": "INFO",
+      "service": "postgres",
+      "content": "active_connections=40 max_connections=200 connection_utilization=20% — payment_svc pool expansion confirmed",
+      "raw": "Apr 09 14:39:15 db-primary-01 postgres[4500]: [INFO] active_connections=40 max_connections=200 connection_utilization=20% — payment_svc pool expansion confirmed"
+    }
+  ],
+  "summary_stats": {
+    "error_count": 4,
+    "warning_count": 14,
+    "services_mentioned": ["payment-service", "nginx", "postgres", "HikariCP"],
+    "error_types": ["HikariCP pool exhausted", "Unable to acquire JDBC Connection", "connection pool starvation", "HTTP 503"]
+  }
+}
